@@ -1,0 +1,20 @@
+<div class="container">
+  <h2>CardioScan</h2>
+
+  <label class="upload-box">
+    اضغط لرفع صورة
+    <input type="file" (change)="onFileSelected($event)" hidden>
+  </label>
+
+  <img *ngIf="previewImage" [src]="previewImage" class="preview" />
+
+  <button (click)="sendImage()">تحليل الصورة</button>
+
+  <div class="loader" *ngIf="loading"></div>
+
+  <div class="result" *ngIf="result">
+    <h3>النتيجة:</h3>
+    <pre>{{ result | json }}</pre>
+    <img *ngIf="resultImage" [src]="resultImage" />
+  </div>
+</div>
