@@ -1,20 +1,20 @@
 <div class="container">
-  <h2>CardioScan</h2>
+  <h2>CardioScan - Stenosis Detection</h2>
 
   <label class="upload-box">
-    اضغط لرفع صورة
-    <input type="file" (change)="onFileSelected($event)" hidden>
+    <span>اضغط لرفع صورة الأشعة</span>
+    <input type="file" (change)="onFileSelected($event)" hidden accept="image/*">
   </label>
 
-  <img *ngIf="previewImage" [src]="previewImage" class="preview" />
+  <div *ngIf="previewImage" class="preview-container">
+    <img [src]="previewImage" class="preview-img" />
+    <button (click)="sendImage()" [disabled]="loading" class="analyze-btn">
+      {{ loading ? 'جاري التحليل...' : 'بدء التحليل الذكي' }}
+    </button>
+  </div>
 
-  <button (click)="sendImage()">تحليل الصورة</button>
-
-  <div class="loader" *ngIf="loading"></div>
-
-  <div class="result" *ngIf="result">
-    <h3>النتيجة:</h3>
-    <pre>{{ result | json }}</pre>
-    <img *ngIf="resultImage" [src]="resultImage" />
+  <div class="loader-container" *ngIf="loading">
+    <div class="loader"></div>
+    <p>يتم الآن معالجة الصورة باستخدام YOLOv11...</p>
   </div>
 </div>

@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-history',
   standalone: false,
   templateUrl: './history.component.html',
-  styleUrls: ['./history.component.css']
+  styleUrl: './history.component.css'
 })
 export class HistoryComponent {
 
@@ -41,7 +41,7 @@ export class HistoryComponent {
   // تحميل JSON لأي عنصر
   // ======================
   downloadJSON(item: any) {
-    const blob = new Blob([JSON.stringify(item, null, 2)], {type: 'application/json'});
+    const blob = new Blob([JSON.stringify(item, null, 2)], { type: 'application/json' });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

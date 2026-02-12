@@ -8,13 +8,11 @@ import { Router } from '@angular/router';
   styleUrl: './upload.component.css'
 })
 export class UploadComponent {
-  constructor(private router: Router) {}
-
-   selectedFile: File | null = null;
+  selectedFile: File | null = null;
   previewImage: string | null = null;
   loading = false;
-  result: any = null;
-  resultImage: string | null = null;
+
+  constructor(private router: Router) {}
 
   onFileSelected(event: any) {
     const file = event.target.files[0];
@@ -44,26 +42,21 @@ export class UploadComponent {
       method: 'POST',
       body: formData
     })
-      .then(() => {
-        this.loading = false;
-        this.router.navigate(['/results']); // ➡ ينقلك لصفحة النتائج
-      })
-      .then(() => fetch('http://127.0.0.1:8000/results/full'))
-
-      .then(res => res.json())
-      .then(data => {
-        this.result = data;
-        if (data.annotated_image_base64) {
-          this.resultImage = 'data:image/jpeg;base64,' + data.annotated_image_base64;
-        } else if (data.annotated_image_url) {
-          this.resultImage = 'http://127.0.0.1:8000' + data.annotated_image_url;
-        }
-        this.loading = false;
-      })
-      .catch(err => {
-        console.error(err);
-        this.loading = false;
-        alert('حصل خطأ');
-      });
+    .then(res => {
+      if (!res.ok) throw new Error('Server Error');
+      return res.json();
+    })
+    .then(data => {
+      // حفظ النتيجة في المخزن المحلي لتقرأها صفحة النتائج
+      localStorage.setItem('analysisResult', JSON.stringify(data));
+      this.loading = false;
+      // الانتقال لصفحة النتائج
+      this.router.navigate(['/results']);
+    })
+    .catch(err => {
+      console.error('Error:', err);
+      this.loading = false;
+      alert('حدث خطأ أثناء التحليل');
+    });
   }
 }

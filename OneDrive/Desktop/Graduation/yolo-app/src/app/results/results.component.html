@@ -15,9 +15,9 @@
     <div class="detections" *ngIf="result.detections?.length > 0">
       <h4>Detections:</h4>
       <ul>
-        <li *ngFor="let det of result.detections">
-          {{ det.class }} - {{ det.confidence | percent:'1.0-0' }}
-        </li>
+       <li *ngFor="let det of result.detections">
+  {{ det.name }} - {{ det.confidence | percent:'1.2-2' }}
+</li>
       </ul>
     </div>
   </div>
